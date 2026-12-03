@@ -1,0 +1,2 @@
+import DemoPage from '@/components/DemoPage';
+export default function Page(){return <DemoPage kind="medical-demo" title="MEDISPHERE" kicker="HEALTHCARE / CARE, MADE CLEARER" headline="A healthier\nexperience\nstarts here." sub="A patient-first digital front door for clinics and care teams, designed to make information and next steps feel simple." cta="Request an appointment" stats={['Clear care information','Doctor and service discovery','Appointment enquiry journey']}/>}

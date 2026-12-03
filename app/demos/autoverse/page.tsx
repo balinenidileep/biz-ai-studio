@@ -1,0 +1,2 @@
+import DemoPage from '@/components/DemoPage';
+export default function Page(){return <DemoPage kind="auto-demo" title="AUTOVERSE" kicker="AUTOMOTIVE / FEEL THE DIFFERENCE" headline="More than\na way to get\nthere." sub="A digital showroom concept that brings the character, detail and emotion of a vehicle into the online experience." cta="Request a test drive" stats={['Cinematic vehicle showcase','Feature-led storytelling','Test-drive enquiry flow']}/>}

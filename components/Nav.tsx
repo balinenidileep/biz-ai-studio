@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function Nav() { return <header className="nav-wrap"><nav className="nav shell"><Link href="/" className="brand"><span className="brand-mark">B</span><span>BIZ<span className="brand-light">AI</span></span></Link><div className="nav-links"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#about">About</a></div><a className="nav-cta" href="mailto:hello@bizai.in">Let's talk <span>↗</span></a></nav></header>; }

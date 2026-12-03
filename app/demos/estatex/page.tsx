@@ -1,0 +1,2 @@
+import DemoPage from '@/components/DemoPage';
+export default function Page(){return <DemoPage kind="estate-demo" title="ESTATEX" kicker="REAL ESTATE / SPACES WITH A STORY" headline="Find a place\nto see things\ndifferently." sub="A considered property discovery experience for modern developments, distinctive homes and the people looking for them." cta="Enquire about a property" stats={['Curated property discovery','Immersive project storytelling','Simple enquiry journeys']}/>}
