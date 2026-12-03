@@ -1,14 +1,66 @@
 import Link from 'next/link';
-import { ArrowUpRight, MoveUpRight, Sparkles, Layers3, Bot, Code2, Building2, CarFront, Stethoscope } from 'lucide-react';
-import Nav from '@/components/Nav'; import Footer from '@/components/Footer'; import Reveal from '@/components/Reveal'; import OrbLoader from '@/components/OrbLoader';
+import { ArrowUpRight, MoveUpRight, Sparkles, Layers3, Bot, Code2, Building2, CarFront, Stethoscope, MoveDown } from 'lucide-react';
+import Nav from '@/components/Nav';
+import Footer from '@/components/Footer';
+import Reveal from '@/components/Reveal';
+import OrbLoader from '@/components/OrbLoader';
+
 const demos = [
- {name:'EstateX',type:'REAL ESTATE / INTERACTIVE SHOWCASE',desc:'A more immersive way to discover spaces, properties and possibilities.',href:'/demos/estatex',icon:Building2,number:'01',className:'estate'},
- {name:'AutoVerse',type:'AUTOMOTIVE / DIGITAL SHOWROOM',desc:'A cinematic showroom built around the feeling of the drive.',href:'/demos/autoverse',icon:CarFront,number:'02',className:'auto'},
- {name:'MediSphere',type:'HEALTHCARE / PATIENT EXPERIENCE',desc:'A calmer, clearer digital front door for modern care teams.',href:'/demos/medisphere',icon:Stethoscope,number:'03',className:'medical'}
+  { name: 'EstateX', type: 'REAL ESTATE / SPATIAL EXPERIENCE', desc: 'Architecture, atmosphere and discovery brought together in a digital world.', href: '/demos/estatex', icon: Building2, number: '01', className: 'estate' },
+  { name: 'AutoVerse', type: 'AUTOMOTIVE / DIGITAL SHOWROOM', desc: 'A new kind of showroom, built around movement, material and desire.', href: '/demos/autoverse', icon: CarFront, number: '02', className: 'auto' },
+  { name: 'MediSphere', type: 'HEALTHCARE / HUMAN EXPERIENCE', desc: 'A calmer digital front door for modern care and connected journeys.', href: '/demos/medisphere', icon: Stethoscope, number: '03', className: 'medical' },
 ];
-export default function Home() { return <main><Nav/><section className="hero shell"><div className="hero-copy"><div className="eyebrow"><span className="pulse"/> DIGITAL EXPERIENCE STUDIO <span className="eyebrow-line"/></div><h1>Make your<br/>next move <span className="gradient-text">matter.</span></h1><p className="hero-lede">We create distinctive digital experiences that turn ambitious ideas into business momentum.</p><div className="hero-actions"><a className="button button-primary" href="mailto:hello@bizai.in">Start a project <ArrowUpRight size={17}/></a><a className="text-link" href="#work">Explore our work <span>↓</span></a></div><div className="hero-proof"><div className="proof-line"/><span>STRATEGY · DESIGN · TECHNOLOGY</span></div></div><div className="hero-art"><div className="art-glow"/><OrbLoader/><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="art-caption"><span>FIG. 001</span><span>FORM / FUNCTION / FUTURE</span></div></div><div className="hero-index">01 <span>/</span> 04</div></section>
-<section className="marquee-band"><div className="marquee-track">DESIGN THAT MOVES <i>✳</i> TECHNOLOGY THAT WORKS <i>✳</i> EXPERIENCES THAT CONVERT <i>✳</i> DESIGN THAT MOVES <i>✳</i></div></section>
-<section id="services" className="section shell"><Reveal><div className="section-head"><div><div className="eyebrow">WHAT WE DO / 01</div><h2>Digital, with<br/><span className="muted">a point of view.</span></h2></div><p className="section-intro">From the first spark to the final interaction, we bring strategy, craft and emerging technology together.</p></div></Reveal><div className="service-grid"><Reveal className="service-card"><span className="service-icon"><Layers3/></span><span className="card-index">01 — EXPERIENCE</span><h3>Immersive websites</h3><p>High-impact web experiences with purposeful motion, rich visual systems and responsive interactions.</p><a href="mailto:hello@bizai.in" className="round-link"><ArrowUpRight/></a></Reveal><Reveal className="service-card"><span className="service-icon"><Bot/></span><span className="card-index">02 — INTELLIGENCE</span><h3>AI & automation</h3><p>Practical AI assistants and workflows that reduce friction and make teams more effective.</p><a href="mailto:hello@bizai.in" className="round-link"><ArrowUpRight/></a></Reveal><Reveal className="service-card"><span className="service-icon"><Code2/></span><span className="card-index">03 — ENGINEERING</span><h3>Digital products</h3><p>Thoughtful product engineering, integrations and scalable foundations built for real work.</p><a href="mailto:hello@bizai.in" className="round-link"><ArrowUpRight/></a></Reveal></div></section>
-<section id="work" className="section work-section"><div className="shell"><Reveal><div className="section-head"><div><div className="eyebrow">SELECTED CONCEPTS / 02</div><h2>Built to be<br/><span className="muted">experienced.</span></h2></div><p className="section-intro">Three interactive concept projects. Each one explores how a better digital experience can change the way a customer sees a business.</p></div></Reveal><div className="project-list">{demos.map((d)=><Reveal key={d.name}><Link href={d.href} className={`project-card ${d.className}`}><div className="project-visual"><div className="project-orb"/><div className="project-lines"/><span className="project-number">{d.number}</span><d.icon className="project-symbol" strokeWidth={1}/><span className="project-open"><ArrowUpRight/></span></div><div className="project-info"><div><span className="card-index">{d.type}</span><h3>{d.name}</h3><p>{d.desc}</p></div><MoveUpRight className="project-arrow"/></div></Link></Reveal>)}</div></div></section>
-<section id="about" className="section shell about-section"><Reveal><div className="about-panel"><div className="about-graphic"><div className="about-ring ring-a"/><div className="about-ring ring-b"/><Sparkles size={34}/><span>IDEAS INTO IMPACT</span></div><div className="about-copy"><div className="eyebrow">WHY BIZ AI / 03</div><h2>Beautiful is good.<br/><span className="gradient-text">Useful is better.</span></h2><p>We believe great digital work should do more than look impressive. It should clarify your value, earn attention and make the next step easier for your customers.</p><a className="text-link" href="mailto:hello@bizai.in">Meet your next digital partner <ArrowUpRight size={16}/></a></div></div></Reveal></section>
-<section className="contact-section"><div className="shell contact-inner"><div className="eyebrow">HAVE A GOOD ONE IN MIND?</div><h2>Let's make<br/><span className="gradient-text">it happen.</span></h2><a className="button button-light" href="mailto:hello@bizai.in">Tell us about your project <ArrowUpRight size={17}/></a><span className="contact-orbit"/></div></section><Footer/></main>; }
+
+export default function Home() {
+  return (
+    <main className="immersive-home">
+      <Nav />
+      <section className="immersive-hero">
+        <div className="hero-atmosphere" />
+        <div className="hero-topline"><span>INDEPENDENT DIGITAL EXPERIENCE STUDIO</span><span>INDIA · WORKING WORLDWIDE</span></div>
+        <div className="hero-stage">
+          <div className="hero-copy">
+            <div className="eyebrow"><span className="pulse" /> STRATEGY / DESIGN / TECHNOLOGY</div>
+            <h1>Make the<br /><em>digital</em> feel<br />extraordinary.</h1>
+            <p>We build immersive digital experiences, intelligent products and new ways for ambitious brands to connect with people.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="mailto:hello@bizai.in">Start a conversation <ArrowUpRight size={17} /></a>
+              <a className="text-link" href="#worlds">Explore our worlds <MoveDown size={15} /></a>
+            </div>
+          </div>
+          <div className="hero-object"><div className="object-halo halo-one" /><div className="object-halo halo-two" /><OrbLoader /><div className="object-caption"><span>OBJECT Nº 001</span><span>FORM IN MOTION</span></div><div className="object-coordinate">38° 14' N&nbsp; / &nbsp; 27° 08' E</div></div>
+        </div>
+        <div className="hero-bottomline"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /><span>DESIGNED FOR WHAT'S NEXT</span></div>
+      </section>
+
+      <section className="manifesto-section">
+        <div className="manifesto-kicker">A DIFFERENT KIND OF DIGITAL PARTNER <span>— 01</span></div>
+        <Reveal><h2>Not just websites.<br /><span>Worlds people want<br />to spend time in.</span></h2></Reveal>
+        <Reveal><p>We combine design, engineering and emerging technology to turn complex ideas into clear, memorable experiences. Every interaction has a reason. Every detail has a place.</p></Reveal>
+        <div className="manifesto-mark">B<span>✳</span>AI</div>
+      </section>
+
+      <section id="services" className="capabilities-section">
+        <div className="section-heading"><div><div className="eyebrow">WHAT WE CREATE / 02</div><h2>Where ideas<br /><i>become experience.</i></h2></div><p>From first impression to intelligent infrastructure, we create the pieces that move a business forward.</p></div>
+        <div className="capability-grid">
+          <Reveal className="capability-card cap-immersive"><span className="cap-no">01</span><div className="cap-art"><div className="cap-arch" /><div className="cap-light" /></div><span className="card-index">EXPERIENCE DESIGN</span><h3>Immersive<br />digital worlds</h3><p>3D, motion and interaction designed to make your brand impossible to confuse.</p><ArrowUpRight className="cap-arrow" /></Reveal>
+          <Reveal className="capability-card cap-intelligence"><span className="cap-no">02</span><div className="cap-art"><div className="cap-nodes"><i /><i /><i /><i /><i /></div></div><span className="card-index">APPLIED INTELLIGENCE</span><h3>AI that does<br />real work</h3><p>Useful agents and automation that bring clarity, speed and leverage to your operations.</p><ArrowUpRight className="cap-arrow" /></Reveal>
+          <Reveal className="capability-card cap-engineering"><span className="cap-no">03</span><div className="cap-art"><div className="cap-cube" /></div><span className="card-index">PRODUCT ENGINEERING</span><h3>Technology<br />with purpose</h3><p>Digital products and scalable systems, engineered around the people who use them.</p><ArrowUpRight className="cap-arrow" /></Reveal>
+        </div>
+      </section>
+
+      <section id="worlds" className="worlds-section">
+        <div className="worlds-intro"><div className="eyebrow">SELECTED WORLDS / 03</div><h2>Explore a few<br /><i>possibilities.</i></h2><p>Concept experiences that show how storytelling, motion and technology can reshape a customer's first impression.</p></div>
+        <div className="world-list">{demos.map((d) => <Reveal key={d.name}><Link href={d.href} className={`world-card ${d.className}`}><div className="world-art"><div className="world-art-core" /><div className="world-art-ring" /><span className="world-no">{d.number}</span><d.icon className="world-icon" strokeWidth={1} /><span className="world-enter"><ArrowUpRight /></span></div><div className="world-meta"><div><span className="card-index">{d.type}</span><h3>{d.name}</h3><p>{d.desc}</p></div><MoveUpRight className="world-arrow" /></div></Link></Reveal>)}</div>
+      </section>
+
+      <section id="about" className="studio-section">
+        <div className="studio-orbit"><div /><div /><div /><Sparkles /></div>
+        <div className="studio-copy"><div className="eyebrow">THE STUDIO / 04</div><h2>Technology is the medium.<br /><i>Feeling is the difference.</i></h2><p>We believe the best digital experiences are equal parts precision and emotion. Built to work beautifully. Designed to stay with you.</p><a className="text-link" href="mailto:hello@bizai.in">Get to know BIZ AI <ArrowUpRight size={16} /></a></div>
+      </section>
+
+      <section className="finale-section"><div className="finale-glow" /><div className="eyebrow">HAVE SOMETHING IN MIND?</div><h2>Let's make<br /><i>an impression.</i></h2><a className="button button-light" href="mailto:hello@bizai.in">Start a project <ArrowUpRight size={17} /></a><span className="finale-note">BIZ AI — DIGITAL EXPERIENCES FOR WHAT'S NEXT</span></section>
+      <Footer />
+    </main>
+  );
+}
